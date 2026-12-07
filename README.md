@@ -1,24 +1,40 @@
 # MLB Umpires and Their Influence on Sports Betting Lines
 
-An INFO 201 group project exploring whether MLB home-plate umpire assignments are associated with opening totals, movement from opening to closing totals, home opening moneylines, and closing totals.
+INFO 201 group project at the University of Washington. We asked whether the home-plate umpire assigned to an MLB game is associated with the betting lines for that game.
 
-## Project materials
+**Team:** Nick Harper, Aidan Ma, Alexander Alabyev, Max Liston
+**Tools:** R (dplyr, ggplot2)
+**Data:** 2021 MLB regular season, 2,311 games after the merge
 
-- [_Info final Pres.pptx](_Info%20final%20Pres.pptx): final presentation, including methods, visualizations, findings, and limitations.
-- [info final pres code.pdf](info%20final%20pres%20code.pdf): accompanying code document supplied with the project.
+## The question
 
-## Data and approach
+Umpires are supposed to be neutral, so sportsbooks shouldn't need to account for who is calling a game. We tested that across a full season with four questions:
 
-The presentation describes combining Sportsbook Reviews betting-line CSVs with Retrosheet game and umpire information. Preparation included standardizing dates and team abbreviations, reshaping betting records to one row per game, selecting relevant game variables, and removing approximately ten doubleheaders to simplify the merge.
+| Question | What we found |
+|---|---|
+| Do certain home-plate umpires line up with higher or lower **opening totals** (over/under)? | No. Average opening totals were very similar across umpires. |
+| Do umpires with high-scoring games see bigger **movement** from opening to closing total? | No clear relationship. |
+| Does the umpire affect the home team's **opening moneyline**? | No. The home team was favored on average (about -75), which reflects home-field advantage rather than the umpire. |
+| Do **closing totals** still differ by umpire? | No. Most umpires' closing totals sit in the same 8 to 9 run range. |
 
-## Findings and limitations
+![Box plot of closing totals for each home-plate umpire. Nearly every umpire's middle range sits between 8 and 9 runs.](images/closing-totals-by-umpire.png)
 
-The visual analysis found no strong evidence of differences in betting lines associated with individual umpires. This is exploratory evidence, not a causal result or proof that umpires have no effect. The analysis covers one season and does not control for weather, starting pitchers, injuries, or team strength.
+*Closing totals for each home-plate umpire (one box per umpire, names removed). The boxes overlap almost completely.*
 
-## Contributors
+## Data and method
 
-Nick Harper, Aidan Ma, Alexander Alabyev, and Max Liston.
+- **Betting lines:** Sportsbook Reviews CSVs with opening and closing moneylines, run lines and over/under totals for every 2021 game.
+- **Game context:** [Retrosheet](https://www.retrosheet.org/gamelogs/index.html) game logs with teams, scores, starting pitchers, attendance and the umpiring crew.
+- **Joining them:** the two sources used different date formats and team abbreviations, so we standardized dates to YYYY-MM-DD, matched team codes, reshaped the betting data from one row per team to one row per game, and joined on date, home team and away team. About ten doubleheader games were dropped to keep the join one-to-one.
+- **Analysis:** per-umpire averages and distributions of opening totals, total movement, home moneylines and closing totals, compared visually.
 
-## Reproducibility
+## Limitations
 
-This repository preserves the supplied presentation and code PDF. Original source scripts and underlying datasets were not included in the upload, so the repository is currently a project archive rather than a directly runnable analysis.
+This is an exploratory, visual analysis of one season, not a causal model. It doesn't control for weather, starting pitchers, injuries or team strength, and "no visible difference" is not proof that umpires have no effect.
+
+## Files
+
+- [Final presentation (PowerPoint)](_Info%20final%20Pres.pptx): questions, charts, findings and limitations.
+- [Code and write-up (PDF)](info%20final%20pres%20code.pdf): the R code for the data join and analysis, with output.
+
+The raw CSVs and the original R source file aren't in this repo, so the analysis can't be re-run from here. The PDF shows the full code and its output.
